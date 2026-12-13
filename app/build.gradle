@@ -1,0 +1,129 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.firebase.perf)
+}
+
+android {
+    namespace = "com.bizmanager.app"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.bizmanager.app"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += [
+                    "room.schemaLocation": "$projectDir/schemas".toString(),
+                    "room.incremental": "true"
+                ]
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            minifyEnabled = false
+        }
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+}
+
+dependencies {
+    // AndroidX Core & UI
+    implementation libs.androidx.core
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.swiperefreshlayout
+    implementation libs.androidx.splashscreen
+    implementation libs.material
+
+    // Lifecycle & Navigation
+    implementation libs.androidx.lifecycle.viewmodel
+    implementation libs.androidx.lifecycle.livedata
+    implementation libs.androidx.lifecycle.common.java8
+    implementation libs.androidx.navigation.fragment
+    implementation libs.androidx.navigation.ui
+
+    // Room
+    implementation libs.androidx.room.runtime
+    annotationProcessor libs.androidx.room.compiler
+    testImplementation libs.androidx.room.testing
+
+    // WorkManager
+    implementation libs.androidx.work.runtime
+    androidTestImplementation libs.androidx.work.testing
+
+    // Hilt
+    implementation libs.hilt.android
+    annotationProcessor libs.hilt.compiler
+    implementation libs.androidx.hilt.work
+    annotationProcessor libs.androidx.hilt.compiler
+
+    // Firebase (BoM)
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
+    implementation libs.firebase.firestore
+    implementation libs.firebase.storage
+    implementation libs.firebase.messaging
+    implementation libs.firebase.functions
+    implementation libs.firebase.appcheck.playintegrity
+    debugImplementation libs.firebase.appcheck.debug
+    implementation libs.firebase.crashlytics
+    implementation libs.firebase.perf
+
+    // Credential Manager & Google Sign-In
+    implementation libs.androidx.credentials
+    implementation libs.androidx.credentials.play.services
+    implementation libs.googleid
+
+    // ML Kit Barcode & CameraX
+    implementation libs.mlkit.barcode.scanning
+    implementation libs.androidx.camera.core
+    implementation libs.androidx.camera.camera2
+    implementation libs.androidx.camera.lifecycle
+    implementation libs.androidx.camera.view
+
+    // Image, Charts, JSON
+    implementation libs.glide
+    annotationProcessor libs.glide.compiler
+    implementation libs.mpandroidchart
+    implementation libs.gson
+
+    // Testing
+    testImplementation libs.junit
+    testImplementation libs.mockito.core
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+}

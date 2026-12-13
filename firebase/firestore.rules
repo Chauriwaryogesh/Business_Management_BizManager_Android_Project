@@ -1,0 +1,145 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function memberDoc(businessId) {
+      return get(/databases/$(database)/documents/businesses/$(businessId)/members/$(request.auth.uid));
+    }
+
+    function isActiveMember(businessId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/businesses/$(businessId)/members/$(request.auth.uid))
+        && memberDoc(businessId).data.isActive == true;
+    }
+
+    function memberRole(businessId) {
+      return memberDoc(businessId).data.role;
+    }
+
+    function isOwner(businessId) {
+      return isActiveMember(businessId) && memberRole(businessId) == 'OWNER';
+    }
+
+    function isOwnerOrManager(businessId) {
+      return isActiveMember(businessId)
+        && (memberRole(businessId) == 'OWNER' || memberRole(businessId) == 'MANAGER');
+    }
+
+    // User profile documents
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // CollectionGroup query for pending staff invitations by inviteCode
+    match /{path=**}/invitations/{invitationId} {
+      allow read: if isSignedIn();
+    }
+
+    // Multi-tenant business root
+    match /businesses/{businessId} {
+      allow read: if isActiveMember(businessId)
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if isOwner(businessId);
+
+      // Members & RBAC
+      match /members/{uid} {
+        allow read: if isActiveMember(businessId);
+        allow create: if isOwner(businessId)
+          || (isSignedIn()
+              && request.auth.uid == uid
+              && get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerUid == request.auth.uid);
+        allow update, delete: if isOwner(businessId);
+      }
+
+      // Staff Invitations
+      match /invitations/{invitationId} {
+        allow read: if isActiveMember(businessId);
+        allow create, update, delete: if isOwnerOrManager(businessId);
+      }
+
+      // Immutable Audit Logs (append-only)
+      match /auditLogs/{logId} {
+        allow read: if isOwnerOrManager(businessId);
+        allow create: if isActiveMember(businessId);
+        allow update, delete: if false;
+      }
+
+      // Catalog & Inventory
+      match /categories/{categoryId} {
+        allow read: if isActiveMember(businessId);
+        allow write: if isOwnerOrManager(businessId);
+      }
+
+      match /products/{productId} {
+        allow read: if isActiveMember(businessId);
+        allow write: if isOwnerOrManager(businessId);
+      }
+
+      match /stockMovements/{movementId} {
+        allow read: if isActiveMember(businessId);
+        allow create: if isActiveMember(businessId);
+        allow update, delete: if isOwnerOrManager(businessId);
+      }
+
+      // Parties
+      match /customers/{customerId} {
+        allow read: if isActiveMember(businessId);
+        allow write: if isActiveMember(businessId);
+      }
+
+      match /suppliers/{supplierId} {
+        allow read: if isActiveMember(businessId);
+        allow write: if isOwnerOrManager(businessId);
+      }
+
+      // Billing, Purchases, Payments & Expenses
+      match /invoices/{invoiceId} {
+        allow read, create, update: if isActiveMember(businessId);
+        allow delete: if isOwner(businessId);
+      }
+
+      match /invoiceItems/{itemId} {
+        allow read, create, update: if isActiveMember(businessId);
+        allow delete: if isOwner(businessId);
+      }
+
+      match /purchases/{purchaseId} {
+        allow read: if isActiveMember(businessId);
+        allow create, update: if isOwnerOrManager(businessId);
+        allow delete: if isOwner(businessId);
+      }
+
+      match /payments/{paymentId} {
+        allow read, create, update: if isActiveMember(businessId);
+        allow delete: if isOwner(businessId);
+      }
+
+      match /expenses/{expenseId} {
+        allow read: if isActiveMember(businessId);
+        allow create, update: if isOwnerOrManager(businessId);
+        allow delete: if isOwner(businessId);
+      }
+
+      // Settings, Daily Summaries, & Backup Jobs
+      match /settings/{settingId} {
+        allow read: if isActiveMember(businessId);
+        allow write: if isOwner(businessId);
+      }
+
+      match /dailySummaries/{dateKey} {
+        allow read: if isOwnerOrManager(businessId);
+        allow write: if false; // Written exclusively by Cloud Functions
+      }
+
+      match /backupJobs/{jobId} {
+        allow read, write: if isOwner(businessId);
+      }
+    }
+  }
+}

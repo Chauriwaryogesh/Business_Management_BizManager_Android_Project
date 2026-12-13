@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BizManager</string>
+    <string name="default_web_client_id" translatable="false">REPLACE_WITH_GOOGLE_SERVICES_JSON</string>
+
+    <!-- Screen Titles -->
+    <string name="title_sign_in">Sign In</string>
+    <string name="title_business_setup">Register Business</string>
+    <string name="title_select_business">Select Business</string>
+    <string name="title_profile">Profile &amp; Account</string>
+    <string name="title_add_edit_product">Product Details</string>
+    <string name="title_barcode_scanner">Scan Barcode</string>
+    <string name="title_stock_adjustment">Adjust Stock</string>
+    <string name="title_customer_detail">Customer Ledger</string>
+    <string name="title_add_edit_customer">Customer Details</string>
+    <string name="title_supplier_detail">Supplier Ledger</string>
+    <string name="title_add_edit_supplier">Supplier Details</string>
+    <string name="title_create_invoice">New GST Invoice</string>
+    <string name="title_invoice_detail">Invoice Details</string>
+    <string name="title_create_purchase">Record Purchase</string>
+    <string name="title_purchase_detail">Purchase Details</string>
+    <string name="title_record_payment">Record Payment</string>
+    <string name="title_add_expense">Add Expense</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_products">Products</string>
+    <string name="nav_billing">Billing</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_more">More</string>
+
+    <!-- Auth & Profile -->
+    <string name="login_subtitle">Manage billing, inventory, GST, and finances for your business — online or offline.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="error_generic_auth">Authentication failed. Please try again.</string>
+    <string name="profile_avatar_desc">User profile photo</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="sign_out_title">Sign Out?</string>
+    <string name="sign_out_confirm_message">Unsynchronized local changes will remain queued until you sign back in.</string>
+    <string name="error_sign_out_failed">Failed to sign out. Please try again.</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="delete_account_title">Delete Account Permanently?</string>
+    <string name="delete_account_confirm_message">You will be asked to re-authenticate with Google. This permanently removes your user profile.</string>
+
+    <!-- Business Setup & Selection -->
+    <string name="business_logo_desc">Business logo</string>
+    <string name="upload_business_logo">Upload Logo</string>
+    <string name="hint_business_name">Business Name *</string>
+    <string name="hint_business_type">Business Type *</string>
+    <string name="hint_owner_name">Owner Name *</string>
+    <string name="hint_business_email">Business Email</string>
+    <string name="hint_business_phone">Mobile Number *</string>
+    <string name="hint_address">Business Address *</string>
+    <string name="hint_city">City *</string>
+    <string name="hint_state">State *</string>
+    <string name="hint_country">Country *</string>
+    <string name="hint_postal_code">Postal Code *</string>
+    <string name="label_gst_registered">GST Registered Business</string>
+    <string name="hint_gstin">GSTIN (15 characters)</string>
+    <string name="hint_default_tax_rate">Default Tax Rate (%)</string>
+    <string name="label_tax_inclusive">Prices Include Tax (Tax-Inclusive)</string>
+    <string name="hint_currency">Currency</string>
+    <string name="hint_financial_year">Financial Year</string>
+    <string name="hint_timezone">Time Zone</string>
+    <string name="hint_invoice_prefix">Invoice Prefix</string>
+    <string name="hint_starting_invoice_number">Starting Invoice #</string>
+    <string name="btn_register_business">Register Business</string>
+    <string name="btn_add_business">New Business</string>
+    <string name="badge_active">Active</string>
+    <string name="error_business_registration">Could not register business. Please check your inputs.</string>
+
+    <!-- Products, Categories, Inventory & Barcode -->
+    <string name="hint_search_products">Search name, SKU, or barcode</string>
+    <string name="btn_scan">Scan</string>
+    <string name="btn_csv">CSV</string>
+    <string name="btn_add_product">Add Product</string>
+    <string name="badge_low_stock">Low Stock</string>
+    <string name="barcode_not_found_prompt">No matching product found for this barcode.</string>
+    <string name="csv_import_preview_title">CSV Import Preview</string>
+    <string name="btn_import">Import Valid Rows</string>
+    <string name="hint_product_name">Product Name *</string>
+    <string name="hint_barcode">Barcode</string>
+    <string name="hint_sku">SKU</string>
+    <string name="hint_category">Category</string>
+    <string name="hint_brand">Brand</string>
+    <string name="hint_unit">Unit *</string>
+    <string name="hint_purchase_price">Purchase Price</string>
+    <string name="hint_selling_price">Selling Price *</string>
+    <string name="hint_tax_rate">Tax Rate (%)</string>
+    <string name="hint_hsn_sac">HSN / SAC Code</string>
+    <string name="hint_opening_stock">Opening Stock</string>
+    <string name="hint_min_stock">Minimum Stock Alert</string>
+    <string name="label_track_inventory">Track Inventory</string>
+    <string name="btn_save_product">Save Product</string>
+    <string name="btn_archive_product">Archive Product</string>
+    <string name="btn_add_category">Add Category</string>
+    <string name="hint_category_name">Category Name</string>
+    <string name="label_stock_valuation">Stock Valuation</string>
+    <string name="label_low_stock_items">Low-Stock Items</string>
+    <string name="label_movement_history">Stock Movement Ledger</string>
+    <string name="hint_select_product">Select Product</string>
+    <string name="hint_movement_type">Movement Type</string>
+    <string name="hint_quantity">Quantity</string>
+    <string name="hint_notes">Notes</string>
+    <string name="btn_apply">Apply</string>
+    <string name="btn_flashlight">Flash</string>
+    <string name="hint_manual_barcode">Or enter barcode manually</string>
+    <string name="btn_use_barcode">Use</string>
+
+    <!-- Customers, Suppliers & Ledgers -->
+    <string name="hint_search_parties">Search by name or mobile</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_edit">Edit</string>
+    <string name="label_outstanding_balance">Outstanding Balance</string>
+    <string name="label_ledger_timeline">Ledger Timeline</string>
+    <string name="hint_customer_name">Customer Name *</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_customer_type">Customer Type</string>
+    <string name="hint_billing_address">Billing Address</string>
+    <string name="hint_shipping_address">Shipping Address</string>
+    <string name="hint_credit_limit">Credit Limit</string>
+    <string name="hint_opening_balance">Opening Balance</string>
+    <string name="btn_save_customer">Save Customer</string>
+    <string name="btn_archive_customer">Archive Customer</string>
+    <string name="hint_supplier_name">Supplier Name *</string>
+    <string name="hint_contact_person">Contact Person</string>
+    <string name="btn_save_supplier">Save Supplier</string>
+    <string name="btn_archive_supplier">Archive Supplier</string>
+
+    <!-- Billing & GST Invoices -->
+    <string name="hint_search_invoices">Search invoice # or customer</string>
+    <string name="filter_all">All</string>
+    <string name="filter_paid">Paid</string>
+    <string name="filter_partial">Partial</string>
+    <string name="filter_unpaid">Unpaid</string>
+    <string name="filter_cancelled">Cancelled</string>
+    <string name="btn_new_invoice">New Invoice</string>
+    <string name="label_walk_in_customer">Walk-in Customer (Tap to change)</string>
+    <string name="label_select_customer">Select Customer</string>
+    <string name="hint_place_of_supply">Place of Supply (State)</string>
+    <string name="label_taxable_amount">Taxable Amount</string>
+    <string name="label_total_gst">Total GST</string>
+    <string name="label_grand_total">Grand Total</string>
+    <string name="hint_payment_mode">Payment Mode</string>
+    <string name="hint_paid_amount">Paid Amount</string>
+    <string name="btn_save_invoice">Save &amp; Generate Invoice</string>
+    <string name="empty_products_for_billing">Add products first before creating an invoice.</string>
+    <string name="btn_share_pdf">Share PDF</string>
+    <string name="btn_print_pdf">Print</string>
+    <string name="label_invoice_items">Line Items</string>
+    <string name="btn_cancel_invoice">Cancel Invoice</string>
+    <string name="confirm_cancel_invoice">Cancelling this invoice will restore stock and reverse customer balance. Continue?</string>
+
+    <!-- Purchases & Payments -->
+    <string name="hint_search_purchases">Search bill # or supplier</string>
+    <string name="btn_new_purchase">New Purchase</string>
+    <string name="label_select_supplier">Select Supplier *</string>
+    <string name="hint_supplier_bill_number">Supplier Bill # (Optional)</string>
+    <string name="btn_save_purchase">Save Purchase</string>
+    <string name="empty_suppliers_for_purchase">Add a supplier first before recording a purchase.</string>
+    <string name="btn_return_purchase">Return Purchase</string>
+    <string name="confirm_return_purchase">Returning this purchase will deduct stock and adjust supplier balance. Continue?</string>
+    <string name="filter_receipts">Receipts (In)</string>
+    <string name="filter_payouts">Payouts (Out)</string>
+    <string name="btn_record_payment">Record Payment</string>
+    <string name="label_customer_receipt">Customer Receipt</string>
+    <string name="label_supplier_payout">Supplier Payout</string>
+    <string name="label_select_party">Select Party *</string>
+    <string name="label_on_account">On Account (No specific bill)</string>
+    <string name="label_allocate_document">Allocate to Bill / Invoice</string>
+    <string name="hint_payment_amount">Amount *</string>
+    <string name="hint_reference_number">UTR / Cheque / Ref #</string>
+    <string name="btn_save_payment">Save Payment</string>
+
+    <!-- Expenses, Reports & Dashboard -->
+    <string name="hint_search_expenses">Search expenses by title or category</string>
+    <string name="btn_add_expense">Add Expense</string>
+    <string name="hint_expense_title">Expense Title *</string>
+    <string name="btn_save_expense">Save Expense</string>
+    <string name="period_this_month">This Month</string>
+    <string name="period_last_30_days">Last 30 Days</string>
+    <string name="period_all_time">All Time</string>
+    <string name="label_profit_loss">Profit &amp; Loss</string>
+    <string name="label_total_sales">Total Sales</string>
+    <string name="label_cogs">Cost of Goods Sold</string>
+    <string name="label_gross_profit">Gross Profit</string>
+    <string name="label_operating_expenses">Operating Expenses</string>
+    <string name="label_net_profit">Net Profit</string>
+    <string name="label_gst_summary">GST Summary</string>
+    <string name="label_output_gst">Output GST (Sales)</string>
+    <string name="label_input_gst">Input GST (Purchases)</string>
+    <string name="label_net_gst_payable">Net GST Payable</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_export_pdf">Export PDF</string>
+    <string name="label_receivables">Receivables</string>
+    <string name="label_payables">Payables</string>
+    <string name="label_quick_actions">Quick Actions</string>
+
+    <!-- Staff Management -->
+    <string name="more_staff_management">Staff &amp; Permissions</string>
+    <string name="title_invite_staff">Invite Staff Member</string>
+    <string name="tab_members">Members</string>
+    <string name="tab_invitations">Invitations</string>
+    <string name="tab_audit_logs">Audit Log</string>
+    <string name="btn_invite_staff">Invite Staff</string>
+    <string name="btn_join_by_invite_code">Join Business with Invite Code</string>
+    <string name="btn_revoke">Revoke</string>
+    <string name="hint_staff_name">Staff Full Name *</string>
+    <string name="hint_staff_email">Staff Email Address *</string>
+    <string name="label_assign_role">Assign Role</string>
+    <string name="role_manager_desc">Manager (Reports, Inventory, Billing, Purchases &amp; Parties)</string>
+    <string name="role_staff_desc">Staff (Billing &amp; Payment Collection)</string>
+    <string name="btn_send_invitation">Send Invitation</string>
+
+    <!-- Offline & Synchronization -->
+    <string name="more_sync_center">Offline &amp; Sync Center</string>
+    <string name="label_sync_pending">Pending</string>
+    <string name="label_sync_failed">Failed</string>
+    <string name="label_sync_conflicts">Conflicts</string>
+    <string name="btn_sync_now">Sync Now</string>
+    <string name="btn_retry_all">Retry All</string>
+    <string name="btn_clear_synced">Clear Completed</string>
+    <string name="btn_keep_local_retry">Keep Local &amp; Retry</string>
+    <string name="btn_discard_local">Discard Local</string>
+    <string name="empty_sync_queue">All records are synchronized</string>
+
+    <!-- Backup, Restore & Release -->
+    <string name="more_backup_restore">Backup &amp; Restore</string>
+    <string name="title_backup_section">Export Business Backup</string>
+    <string name="label_upload_cloud_backup">Upload backup to Firebase Storage</string>
+    <string name="btn_create_backup">Create Backup Now</string>
+    <string name="btn_share_backup">Share / Export Backup JSON</string>
+    <string name="title_restore_section">Restore from Backup</string>
+    <string name="desc_restore_section">Import a previously exported BizManager JSON backup for this business.</string>
+    <string name="btn_restore_backup">Select Backup File</string>
+    <string name="title_release_status">Release &amp; Security Status</string>
+
+    <!-- More Hub -->
+    <string name="more_reports">Reports &amp; Analytics</string>
+    <string name="more_expenses">Operating Expenses</string>
+    <string name="more_purchases">Purchases &amp; Returns</string>
+    <string name="more_payments">Payments (Receipts &amp; Payouts)</string>
+    <string name="more_suppliers">Suppliers &amp; Payables</string>
+    <string name="more_inventory">Inventory &amp; Stock Ledger</string>
+    <string name="more_categories">Product Categories</string>
+    <string name="more_switch_business">Switch Business</string>
+    <string name="more_register_business">Register New Business</string>
+    <string name="more_profile_account">Profile &amp; Account</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_alerts_name">Business Alerts</string>
+    <string name="channel_alerts_desc">Low stock, overdue invoices, and critical business alerts</string>
+    <string name="channel_sync_name">Background Sync</string>
+    <string name="channel_sync_desc">Offline data synchronization status</string>
+    <string name="channel_reminders_name">Payment Reminders</string>
+    <string name="channel_reminders_desc">Scheduled customer and supplier payment reminders</string>
+
+    <!-- Connectivity & Common States -->
+    <string name="offline_banner_message">Offline mode — changes are saved locally and will sync automatically</string>
+    <string name="loading_message">Loading…</string>
+    <string name="empty_state_default_title">Nothing here yet</string>
+    <string name="empty_state_default_subtitle">Records you add will appear here.</string>
+    <string name="phase1_foundation_ready">Phase 1 Foundation Ready — Module implementation scheduled in upcoming phase.</string>
+</resources>
